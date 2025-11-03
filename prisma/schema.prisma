@@ -1,0 +1,127 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String?
+  role      Role     @default(USER)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Nutrition tracking relationships
+  meals         Meal[]
+  weightEntries WeightEntry[]
+  goals         NutritionGoal[]
+
+  @@map("users")
+}
+
+model Food {
+  id          String @id @default(cuid())
+  name        String
+  brand       String?
+  barcode     String? @unique
+  image       String?
+  category    String?
+  
+  // Nutrition per 100g
+  calories    Float
+  protein     Float
+  carbs       Float
+  fat         Float
+  fiber       Float?
+  sugar       Float?
+  sodium      Float?
+  servingSize String?
+  servingWeight Float?
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // Relationships
+  mealItems   MealItem[]
+
+  @@map("foods")
+}
+
+model Meal {
+  id        String   @id @default(cuid())
+  userId    String
+  name      String
+  mealType  MealType
+  date      DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relationships
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items     MealItem[]
+
+  @@map("meals")
+}
+
+model MealItem {
+  id       String @id @default(cuid())
+  mealId   String
+  foodId   String
+  quantity Float  // in grams
+  
+  // Relationships
+  meal     Meal   @relation(fields: [mealId], references: [id], onDelete: Cascade)
+  food     Food   @relation(fields: [foodId], references: [id])
+
+  @@map("meal_items")
+}
+
+model WeightEntry {
+  id        String   @id @default(cuid())
+  userId    String
+  weight    Float    // in kg
+  date      DateTime
+  createdAt DateTime @default(now())
+
+  // Relationships
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("weight_entries")
+}
+
+model NutritionGoal {
+  id            String @id @default(cuid())
+  userId        String
+  calories      Float
+  protein       Float
+  carbs         Float
+  fat           Float
+  isActive      Boolean @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  // Relationships
+  user          User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("nutrition_goals")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum MealType {
+  BREAKFAST
+  LUNCH
+  DINNER
+  SNACK
+}

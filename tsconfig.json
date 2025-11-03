@@ -1,0 +1,54 @@
+{
+  "compilerOptions": {
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "target": "ES6",
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": ["./*"]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    "lib/prisma.js",
+    "app/profile/page.jsx",
+    "contexts/user-context.js",
+    "app/diet-plan/page.js",
+    "app/layout.js",
+    "app/loading.js",
+    "app/page.js",
+    "components/navigation.jsx",
+    "components/theme-toggle.jsx",
+    "components/edit-profile-modal.jsx",
+    "app/clientLayout.jsx",
+    "components/theme-provider.jsx",
+    "components/weight-tracker.jsx",
+    "components/enhanced-food-search.jsx",
+    "components/enhanced-meal-logger.jsx",
+    "components/enhanced-nutrition-analytics.jsx",
+    "components/goals-modal.jsx",
+    "components/progress-summary.jsx",
+    "components/progress-charts.jsx",
+    "components/update-goals-modal.jsx",
+    "app/admin/page.jsx",
+    "app/admin/client/[id]/page.jsx"
+  ],
+  "exclude": ["node_modules"]
+}
