@@ -71,7 +71,11 @@ export default function AuthPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50 flex flex-col items-center place-content-evenly p-4">
+      <div className="grid text-center">
+        <h1 className="text-4xl font-extrabold uppercase">NutriTrack</h1>
+        <p>“Eat better, feel better. Start tracking your nutrition today.”</p>
+      </div>
       <div className="w-full max-w-md">
         <Card>
           <CardHeader className="text-center">
@@ -81,8 +85,8 @@ export default function AuthPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <Tabs defaultValue="login" className="w-full">
-              <TabsList className="grid w-full grid-cols-2">
+            <Tabs defaultValue="login" className="w-full cursor-pointer">
+              <TabsList className="grid w-full grid-cols-2 cursor-pointer">
                 <TabsTrigger value="login">Login</TabsTrigger>
                 <TabsTrigger value="signup">Sign Up</TabsTrigger>
               </TabsList>

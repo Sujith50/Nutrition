@@ -98,7 +98,7 @@ export default function HomePage() {
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <Button
-                    className="w-full justify-start"
+                    className="w-full justify-start cursor-pointer"
                     onClick={() => {
                       const tabsList =
                         document.querySelector('[role="tablist"]');
@@ -112,21 +112,17 @@ export default function HomePage() {
                   </Button>
                   <Button
                     variant="outline"
-                    className="w-full justify-start bg-transparent"
+                    className="w-full justify-start bg-transparent cursor-pointer"
                     onClick={() => {
-                      const tabsList =
-                        document.querySelector('[role="tablist"]');
-                      const searchTab =
-                        tabsList?.querySelector('[value="search"]');
-                      searchTab?.click();
+                      window.location.href = "/diet-plan";
                     }}
                   >
                     <Search className="w-4 h-4 mr-2" />
-                    Search Foods
+                    Diet Plan
                   </Button>
                   <Button
                     variant="outline"
-                    className="w-full justify-start bg-transparent"
+                    className="w-full justify-start bg-transparent cursor-pointer"
                     onClick={() => {
                       window.location.href = "/progress";
                     }}
